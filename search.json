@@ -1,0 +1,198 @@
+[
+  {
+    "objectID": "analyses/saisonuebergang.html",
+    "href": "analyses/saisonuebergang.html",
+    "title": "Übergang zur Sommerwasserhaltung",
+    "section": "",
+    "text": "Die Darstellung ermöglicht einen jahresübergreifenden Vergleich der Pegelstände und des Abflusses vom 1. März bis zum 31. Juli.\nIm Mittelpunkt steht der Übergang von der Winter- zur Sommerwasserhaltung am 1. Mai."
+  },
+  {
+    "objectID": "analyses/saisonuebergang.html#entwicklung-der-pegelstände-und-des-abflusses-im-frühjahr-und-sommer",
+    "href": "analyses/saisonuebergang.html#entwicklung-der-pegelstände-und-des-abflusses-im-frühjahr-und-sommer",
+    "title": "Übergang zur Sommerwasserhaltung",
+    "section": "",
+    "text": "Die Darstellung ermöglicht einen jahresübergreifenden Vergleich der Pegelstände und des Abflusses vom 1. März bis zum 31. Juli.\nIm Mittelpunkt steht der Übergang von der Winter- zur Sommerwasserhaltung am 1. Mai."
+  },
+  {
+    "objectID": "analyses/saisonuebergang.html#hinweise-zur-darstellung",
+    "href": "analyses/saisonuebergang.html#hinweise-zur-darstellung",
+    "title": "Übergang zur Sommerwasserhaltung",
+    "section": "Hinweise zur Darstellung",
+    "text": "Hinweise zur Darstellung\nDie grauen Linien zeigen die einzelnen Wasserhaltungsjahre. Durch Anklicken eines Jahres in der Legende können die zugehörigen Messreihen gemeinsam ein- und ausgeblendet werden.\nDurch einen Doppelklick auf ein Jahr kann dieses isoliert betrachtet werden.\nDie farbigen Linien zeigen den langjährigen Median für den jeweiligen Kalendertag. Fehlende Messwerte werden bei der Medianberechnung nicht berücksichtigt."
+  },
+  {
+    "objectID": "analyses/zeitverlauf.html",
+    "href": "analyses/zeitverlauf.html",
+    "title": "Gesamtzeitverlauf",
+    "section": "",
+    "text": "Die interaktive Darstellung zeigt die täglichen Messwerte des Oberpegels Sachsenhausen, des Unterpegels Malz und des Abflusses Sachsenhausen über den gesamten verfügbaren Beobachtungszeitraum.\nDie horizontalen Referenzlinien kennzeichnen die maximalen Sommer- und Winterstauwerte, den historischen Normalstau bis 1928 sowie Q330."
+  },
+  {
+    "objectID": "analyses/zeitverlauf.html#entwicklung-der-pegelstände-und-des-abflusses",
+    "href": "analyses/zeitverlauf.html#entwicklung-der-pegelstände-und-des-abflusses",
+    "title": "Gesamtzeitverlauf",
+    "section": "",
+    "text": "Die interaktive Darstellung zeigt die täglichen Messwerte des Oberpegels Sachsenhausen, des Unterpegels Malz und des Abflusses Sachsenhausen über den gesamten verfügbaren Beobachtungszeitraum.\nDie horizontalen Referenzlinien kennzeichnen die maximalen Sommer- und Winterstauwerte, den historischen Normalstau bis 1928 sowie Q330."
+  },
+  {
+    "objectID": "analyses/zeitverlauf.html#hinweise-zur-darstellung",
+    "href": "analyses/zeitverlauf.html#hinweise-zur-darstellung",
+    "title": "Gesamtzeitverlauf",
+    "section": "Hinweise zur Darstellung",
+    "text": "Hinweise zur Darstellung\nÜber die Schaltflächen oberhalb der Grafik können unterschiedliche Beobachtungszeiträume ausgewählt werden. Der Zeitregler unterhalb der Grafik ermöglicht eine individuelle Eingrenzung des Zeitraums.\nFehlende Messwerte des Unterpegels Malz werden als Unterbrechungen der Messreihe dargestellt."
+  },
+  {
+    "objectID": "analyses/winter.html",
+    "href": "analyses/winter.html",
+    "title": "Winterwasserhaltung",
+    "section": "",
+    "text": "Die interaktive Darstellung ermöglicht einen Vergleich der Winterwasserhaltung zwischen den einzelnen Wasserhaltungsjahren.\nAlle Messreihen werden auf einer gemeinsamen saisonalen Zeitachse vom 1. November bis zum 30. April dargestellt."
+  },
+  {
+    "objectID": "analyses/winter.html#vergleich-der-winterperioden",
+    "href": "analyses/winter.html#vergleich-der-winterperioden",
+    "title": "Winterwasserhaltung",
+    "section": "",
+    "text": "Die interaktive Darstellung ermöglicht einen Vergleich der Winterwasserhaltung zwischen den einzelnen Wasserhaltungsjahren.\nAlle Messreihen werden auf einer gemeinsamen saisonalen Zeitachse vom 1. November bis zum 30. April dargestellt."
+  },
+  {
+    "objectID": "analyses/winter.html#hinweise-zur-darstellung",
+    "href": "analyses/winter.html#hinweise-zur-darstellung",
+    "title": "Winterwasserhaltung",
+    "section": "Hinweise zur Darstellung",
+    "text": "Hinweise zur Darstellung\nDie grauen Linien zeigen die einzelnen Wasserhaltungsjahre. Durch Anklicken eines Jahres in der Legende können die zugehörigen Messreihen gemeinsam ein- und ausgeblendet werden.\nDurch einen Doppelklick auf ein Jahr kann dieses isoliert betrachtet werden.\nDie farbigen Linien zeigen den langjährigen Median für den jeweiligen Kalendertag. Fehlende Messwerte werden bei der Medianberechnung nicht berücksichtigt."
+  },
+  {
+    "objectID": "methodik.html",
+    "href": "methodik.html",
+    "title": "",
+    "section": "",
+    "text": "Code"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Wasserhaltung der Schnellen Havel",
+    "section": "",
+    "text": "Dieses Projekt betrachtet die historische Entwicklung der Wasserstände und Abflüsse der Schnellen Havel auf Grundlage täglicher Messdaten seit 1991."
+  },
+  {
+    "objectID": "index.html#hintergrund",
+    "href": "index.html#hintergrund",
+    "title": "Wasserhaltung der Schnellen Havel",
+    "section": "",
+    "text": "Dieses Projekt betrachtet die historische Entwicklung der Wasserstände und Abflüsse der Schnellen Havel auf Grundlage täglicher Messdaten seit 1991."
+  },
+  {
+    "objectID": "index.html#datengrundlage",
+    "href": "index.html#datengrundlage",
+    "title": "Wasserhaltung der Schnellen Havel",
+    "section": "Datengrundlage",
+    "text": "Datengrundlage\nDie Analysen basieren auf Messdaten der folgenden Messstellen:\nOberpegel Sachsenhausen (OP)\n\nGeografische Breite: 52.776379° N\nGeografische Länge: 13.242903° E\nStandort auf OpenStreetMap\n\nAbflussquerschnitt Sachsenhausen (Q)\n\nGeografische Breite: 52.775543° N\nGeografische Länge: 13.242991° E\nStandort auf OpenStreetMap\n\nUnterpegel Malz (UP)\n\nGeografische Breite: 52.797952° N\nGeografische Länge: 13.292210° E\nStandort auf OpenStreetMap\n\nWeitere Informationen finden sich unter Datengrundlage."
+  },
+  {
+    "objectID": "index.html#analysen",
+    "href": "index.html#analysen",
+    "title": "Wasserhaltung der Schnellen Havel",
+    "section": "Analysen",
+    "text": "Analysen\n\nGesamtzeitverlauf\nInteraktive Darstellung der täglichen Pegelstände und des Abflusses über den gesamten Beobachtungszeitraum seit 1991.\nSommerwasserhaltung\nVergleich der Pegelstände und des Abflusses während der Sommerwasserhaltung vom 1. Mai bis zum 31. Oktober zwischen den einzelnen Wasserhaltungsjahren.\nWinterwasserhaltung\nVergleich der Pegelstände und des Abflusses während der Winterwasserhaltung vom 1. November bis zum 30. April zwischen den einzelnen Wasserhaltungsjahren.\nSaisonübergang\nVergleich der Pegelstände und des Abflusses vom 1. März bis zum 31. Juli mit besonderem Augenmerk auf den Übergang von der Winter- zur Sommerwasserhaltung. Die Darstellung dient als Grundlage für die Untersuchung alternativer Zeitpunkte der saisonalen Stauregulierung.\n\n\n\n\nAlte Havel bei Malz (Oranienburg), 9. Januar 2008. Foto: Botaurus stellaris, Wikimedia Commons, gemeinfrei."
+  },
+  {
+    "objectID": "index.html#methodik-und-reproduzierbarkeit",
+    "href": "index.html#methodik-und-reproduzierbarkeit",
+    "title": "Wasserhaltung der Schnellen Havel",
+    "section": "Methodik und Reproduzierbarkeit",
+    "text": "Methodik und Reproduzierbarkeit\nDie Datenaufbereitung und statistischen Analysen erfolgen mit Python. Die Dokumentation und Visualisierung der Ergebnisse erfolgen mit Quarto."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "datengrundlage.html",
+    "href": "datengrundlage.html",
+    "title": "Datengrundlage",
+    "section": "",
+    "text": "Die Datengrundlage bilden tägliche Messdaten zur Wasserhaltung der Schnellen Havel seit 1991."
+  },
+  {
+    "objectID": "datengrundlage.html#datenherkunft",
+    "href": "datengrundlage.html#datenherkunft",
+    "title": "Datengrundlage",
+    "section": "",
+    "text": "Die Datengrundlage bilden tägliche Messdaten zur Wasserhaltung der Schnellen Havel seit 1991."
+  },
+  {
+    "objectID": "datengrundlage.html#messstellen-und-messgrößen",
+    "href": "datengrundlage.html#messstellen-und-messgrößen",
+    "title": "Datengrundlage",
+    "section": "Messstellen und Messgrößen",
+    "text": "Messstellen und Messgrößen\n\n\n\nMessstelle\nMessgröße\nEinheit\n\n\n\n\nSachsenhausen\nOberpegel (OP)\nW (müNHN) (prüfen)\n\n\nSachsenhausen\nAbfluss (Q)\nm³/s\n\n\nMalz\nUnterpegel (UP)\nW (müNHN) (prüfen)"
+  },
+  {
+    "objectID": "datengrundlage.html#geografische-lage-der-messstellen",
+    "href": "datengrundlage.html#geografische-lage-der-messstellen",
+    "title": "Datengrundlage",
+    "section": "Geografische Lage der Messstellen",
+    "text": "Geografische Lage der Messstellen\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook"
+  },
+  {
+    "objectID": "datengrundlage.html#beobachtungszeitraum",
+    "href": "datengrundlage.html#beobachtungszeitraum",
+    "title": "Datengrundlage",
+    "section": "Beobachtungszeitraum",
+    "text": "Beobachtungszeitraum\n\nBeginn: erster verfügbarer Messwert\nEnde: letzter verfügbarer Messwert\nZeitliche Auflösung: täglich"
+  },
+  {
+    "objectID": "datengrundlage.html#datenaufbereitung",
+    "href": "datengrundlage.html#datenaufbereitung",
+    "title": "Datengrundlage",
+    "section": "Datenaufbereitung",
+    "text": "Datenaufbereitung\nDie Originaldaten werden unverändert im Verzeichnis data/raw/ abgelegt.\nDie Datenaufbereitung erfolgt skriptbasiert mit Python. Aufbereitete Datensätze werden im Verzeichnis data/processed/ gespeichert."
+  },
+  {
+    "objectID": "datengrundlage.html#datenqualität",
+    "href": "datengrundlage.html#datenqualität",
+    "title": "Datengrundlage",
+    "section": "Datenqualität",
+    "text": "Datenqualität\n\nVollständigkeit der Zeitreihen\n\n\nFehlende Messwerte\n\n\nDoppelte Beobachtungen\n\n\nPlausibilität der Messwerte\n\n\nVeränderungen der Messbedingungen"
+  },
+  {
+    "objectID": "analyses/abfluss.html",
+    "href": "analyses/abfluss.html",
+    "title": "",
+    "section": "",
+    "text": "Code"
+  },
+  {
+    "objectID": "analyses/stauziele.html",
+    "href": "analyses/stauziele.html",
+    "title": "",
+    "section": "",
+    "text": "Code"
+  },
+  {
+    "objectID": "analyses/sommer.html",
+    "href": "analyses/sommer.html",
+    "title": "Sommerwasserhaltung",
+    "section": "",
+    "text": "Die interaktive Darstellung ermöglicht einen Vergleich der Sommerwasserhaltung zwischen den einzelnen Wasserhaltungsjahren.\nAlle Messreihen werden auf einer gemeinsamen saisonalen Zeitachse vom 1. Mai bis zum 31. Oktober dargestellt."
+  },
+  {
+    "objectID": "analyses/sommer.html#vergleich-der-sommerperioden",
+    "href": "analyses/sommer.html#vergleich-der-sommerperioden",
+    "title": "Sommerwasserhaltung",
+    "section": "",
+    "text": "Die interaktive Darstellung ermöglicht einen Vergleich der Sommerwasserhaltung zwischen den einzelnen Wasserhaltungsjahren.\nAlle Messreihen werden auf einer gemeinsamen saisonalen Zeitachse vom 1. Mai bis zum 31. Oktober dargestellt."
+  },
+  {
+    "objectID": "analyses/sommer.html#hinweise-zur-darstellung",
+    "href": "analyses/sommer.html#hinweise-zur-darstellung",
+    "title": "Sommerwasserhaltung",
+    "section": "Hinweise zur Darstellung",
+    "text": "Hinweise zur Darstellung\nDie grauen Linien zeigen die einzelnen Wasserhaltungsjahre. Durch Anklicken eines Jahres in der Legende können die zugehörigen Messreihen gemeinsam ein- und ausgeblendet werden.\nDurch einen Doppelklick auf ein Jahr kann dieses isoliert betrachtet werden.\nDie farbigen Linien zeigen den langjährigen Median für den jeweiligen Kalendertag. Fehlende Messwerte werden bei der Medianberechnung nicht berücksichtigt."
+  }
+]
