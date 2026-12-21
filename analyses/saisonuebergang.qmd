@@ -1,0 +1,313 @@
+---
+title: "Übergang zur Sommerwasserhaltung"
+jupyter: wasserhaltung
+---
+
+## Entwicklung der Pegelstände und des Abflusses im Frühjahr und Sommer
+
+Die Darstellung ermöglicht einen jahresübergreifenden
+Vergleich der Pegelstände und des Abflusses vom 1. März
+bis zum 31. Juli.
+
+Im Mittelpunkt steht der Übergang von der Winter- zur
+Sommerwasserhaltung am 1. Mai.
+
+```{python}
+#| echo: false
+#| warning: false
+
+from pathlib import Path
+import pandas as pd
+import yaml
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+# --------------------------------------------------
+# 01. Daten und Konfiguration einlesen
+# --------------------------------------------------
+
+ROOT = Path.cwd()
+
+df = pd.read_parquet(
+    ROOT / "data" / "processed" / "wasserhaltung_prepared.parquet"
+)
+
+with open(ROOT / "config.yml", encoding="utf-8") as f:
+    config = yaml.safe_load(f)
+
+ref = config["reference_values"]
+
+# --------------------------------------------------
+# 02. Übergangsperiode auswählen
+# --------------------------------------------------
+
+uebergang = df.loc[
+    df["date"].dt.month.between(3, 7)
+].copy()
+
+uebergang["season_date"] = pd.to_datetime(
+    "2000-" + uebergang["date"].dt.strftime("%m-%d")
+)
+
+years = sorted(uebergang["water_year"].unique())
+
+from plotly.colors import qualitative
+
+palette = qualitative.Alphabet + qualitative.Dark24
+
+year_colors = {
+    year: palette[i]
+    for i, year in enumerate(years)
+}
+
+# --------------------------------------------------
+# 03. Langjährigen Median berechnen
+# --------------------------------------------------
+
+median = (
+    uebergang.groupby("season_date")[
+        ["op_sachsenhausen", "up_malz", "q_sachsenhausen"]
+    ]
+    .median()
+    .reset_index()
+)
+
+# --------------------------------------------------
+# 04. Grafik erstellen
+# --------------------------------------------------
+
+fig = make_subplots(
+    rows=2,
+    cols=1,
+    shared_xaxes=True,
+    vertical_spacing=0.04,
+    row_heights=[0.6, 0.4],
+    subplot_titles=[
+        "Pegelstände",
+        "Abfluss"
+    ]
+)
+
+# --------------------------------------------------
+# 04b. Alle Jahresverläufe als Hintergrund
+# --------------------------------------------------
+
+for variable, row, dash, label in [
+    ("op_sachsenhausen", 1, "solid", "Alle Jahre – Oberpegel"),
+    ("up_malz", 1, "dot", "Alle Jahre – Unterpegel"),
+    ("q_sachsenhausen", 2, "solid", "Alle Jahre – Abfluss")
+]:
+
+    for i, year in enumerate(years):
+
+        data = uebergang.loc[
+            uebergang["water_year"] == year
+        ].sort_values("season_date")
+
+        fig.add_trace(
+            go.Scatter(
+                x=data["season_date"],
+                y=data[variable],
+                name=label,
+                legendgroup=f"background_{variable}",
+                legendrank=0,
+                showlegend=(i == 0),
+                visible="legendonly",
+                mode="lines",
+                connectgaps=False,
+                line=dict(
+                    color="#808080",
+                    width=0.8,
+                    dash=dash
+                ),
+                opacity=0.25,
+                hoverinfo="skip"
+            ),
+            row=row, col=1
+        )
+
+# --------------------------------------------------
+# 05. Einzelne Wasserhaltungsjahre darstellen
+# --------------------------------------------------
+
+for year in years:
+
+    data = uebergang.loc[
+        uebergang["water_year"] == year
+    ].sort_values("season_date")
+
+    for variable, row, dash, label, unit in [
+        ("op_sachsenhausen", 1, "solid", "OP Sachsenhausen", "m"),
+        ("up_malz", 1, "dot", "UP Malz", "m"),
+        ("q_sachsenhausen", 2, "solid", "Q Sachsenhausen", "m³/s")
+    ]:
+
+        fig.add_trace(
+            go.Scatter(
+                x=data["season_date"],
+                y=data[variable],
+                customdata=data["date"].dt.strftime("%d.%m.%Y"),
+                name=str(year),
+                legendgroup=str(year),
+                showlegend=(variable == "op_sachsenhausen"),
+                mode="lines",
+                visible="legendonly",
+                connectgaps=False,
+                line=dict(
+                    color=year_colors[year],
+                    width=1.8,
+                    dash=dash
+                ),
+                opacity=0.9,
+                hovertemplate=(
+                    "%{customdata}<br>"
+                    + label
+                    + ": %{y:.2f} "
+                    + unit
+                    + "<extra></extra>"
+                )
+            ),
+            row=row, col=1
+        )
+
+# --------------------------------------------------
+# 06. Langjährigen Median darstellen
+# --------------------------------------------------
+
+for variable, row, color, label, unit in [
+    ("op_sachsenhausen", 1, "#2166ac", "Median OP Sachsenhausen", "m"),
+    ("up_malz", 1, "#1b9e77", "Median UP Malz", "m"),
+    ("q_sachsenhausen", 2, "#2166ac", "Median Q Sachsenhausen", "m³/s")
+]:
+
+    fig.add_trace(
+        go.Scatter(
+            x=median["season_date"],
+            y=median[variable],
+            name=label,
+            mode="lines",
+            line=dict(color=color, width=1.5),
+            opacity=0.7,
+            hovertemplate=(
+                "%{y:.2f} " + unit + "<extra>" + label + "</extra>"
+            )
+        ),
+        row=row, col=1
+    )
+
+# --------------------------------------------------
+# 07. Referenzlinien
+# --------------------------------------------------
+
+fig.add_hline(
+    y=ref["stau_sommer_max"],
+    line_color="#e69f00",
+    line_dash="dash",
+    annotation_text="Sommerstau max.",
+    annotation_position="right",
+    row=1, col=1
+)
+
+fig.add_hline(
+    y=ref["stau_winter_max"],
+    line_color="#7570b3",
+    line_dash="dash",
+    annotation_text="Winterstau max.",
+    annotation_position="right",
+    row=1, col=1
+)
+
+fig.add_hline(
+    y=ref["stau_normal_bis_1928"],
+    line_color="#808080",
+    line_dash="dot",
+    annotation_text="Normalstau bis 1928",
+    annotation_position="right",
+    row=1, col=1
+)
+
+fig.add_hline(
+    y=ref["q330"],
+    line_color="#d95f02",
+    line_dash="dash",
+    annotation_text="Q330",
+    annotation_position="right",
+    row=2, col=1
+)
+
+fig.add_vline(
+    x=pd.Timestamp("2000-05-01"),
+    line_color="#404040",
+    line_width=1.5,
+    line_dash="dash",
+    row="all",
+    col=1
+)
+
+# --------------------------------------------------
+# 08. Achsen und Rasterlinien
+# --------------------------------------------------
+
+fig.update_xaxes(
+    range=["2000-03-01", "2000-07-31"],
+    tickmode="linear",
+    tick0="2000-03-01",
+    dtick="M1",
+    tickformat="%d.%m.",
+    hoverformat="%d.%m.",
+    showgrid=True,
+    gridcolor="#d9d9d9",
+    gridwidth=0.7
+)
+
+fig.update_yaxes(
+    title_text="Pegelstand (m)",
+    range=[33.0, 35.5],
+    dtick=0.25,
+    autorange=False,
+    row=1, col=1
+)
+
+fig.update_yaxes(
+    title_text="Abfluss (m³/s)",
+    range=[0, 40],
+    dtick=5,
+    autorange=False,
+    row=2, col=1
+)
+
+# --------------------------------------------------
+# 09. Layout
+# --------------------------------------------------
+
+fig.update_layout(
+    height=900,
+    template="plotly_white",
+    hovermode="closest",
+    dragmode="zoom",
+    legend=dict(
+        orientation="h",
+        yanchor="bottom",
+        y=1.06,
+        xanchor="left",
+        x=0,
+        groupclick="togglegroup"
+    ),
+    margin=dict(l=70, r=130, t=200, b=50)
+)
+
+fig.show(renderer="notebook")
+```
+
+## Hinweise zur Darstellung
+
+Die grauen Linien zeigen die einzelnen Wasserhaltungsjahre.
+Durch Anklicken eines Jahres in der Legende können die
+zugehörigen Messreihen gemeinsam ein- und ausgeblendet werden.
+
+Durch einen Doppelklick auf ein Jahr kann dieses isoliert
+betrachtet werden.
+
+Die farbigen Linien zeigen den langjährigen Median für
+den jeweiligen Kalendertag. Fehlende Messwerte werden bei
+der Medianberechnung nicht berücksichtigt.

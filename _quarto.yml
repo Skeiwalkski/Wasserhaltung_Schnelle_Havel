@@ -1,0 +1,58 @@
+
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+
+website:
+  title: "Wasserhaltung der Schnellen Havel"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Startseite
+
+      - href: datengrundlage.qmd
+        text: Datengrundlage
+
+      - text: Analysen
+        menu:
+          - href: analyses/zeitverlauf.qmd
+            text: Gesamtzeitverlauf
+          - href: analyses/sommer.qmd
+            text: Sommerwasserhaltung
+          - href: analyses/winter.qmd
+            text: Winterwasserhaltung
+          - href: analyses/saisonuebergang.qmd
+            text: Saisonübergang                        
+
+      - href: methodik.qmd
+        text: Methodik
+
+  search: true
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: right
+    toc-title: "Inhaltsverzeichnis"
+    code-fold: true
+    code-summary: "Python-Code anzeigen"
+    code-tools: true
+
+execute:
+  echo: true
+  warning: true
+  error: false
+
+lang: de
+
+language:
+  title-block-author-single: "Autor"
+  title-block-author-plural: "Autoren"
+  title-block-affiliation-single: "Verantwortlichkeit"
+  title-block-affiliation-plural: "Verantwortlichkeiten"
+
+
+

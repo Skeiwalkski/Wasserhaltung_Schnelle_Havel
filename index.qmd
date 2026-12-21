@@ -1,0 +1,76 @@
+---
+title: "Wasserhaltung der Schnellen Havel"
+subtitle: "Langfristige Entwicklung der Wasserstände und Abflüsse seit 1991"
+author:
+  - name: "Jürgen Rathenow"
+    affiliation: "Projektleitung"
+  - name: "Niels Michalski"
+    affiliation: "Datenanalyse und Website"
+  
+toc: false
+---
+
+## Hintergrund
+Dieses Projekt betrachtet die historische Entwicklung der
+Wasserstände und Abflüsse der Schnellen Havel auf Grundlage
+täglicher Messdaten seit 1991.
+
+Ein besonderer Schwerpunkt liegt auf der Betrachtung der
+Wasserstände im Verhältnis zu den saisonal geltenden
+maximalen Stauzielen.
+
+## Datengrundlage
+
+Die Analysen basieren auf Messdaten der folgenden Messstellen:
+
+**Oberpegel Sachsenhausen (OP)**
+
+- Geografische Breite: 52.776379° N
+- Geografische Länge: 13.242903° E
+- [Standort auf OpenStreetMap](https://www.openstreetmap.org/?mlat=52.776379&mlon=13.242903#map=19/52.776379/13.242903)
+
+**Abflussquerschnitt Sachsenhausen (Q)**
+
+- Geografische Breite: 52.775543° N
+- Geografische Länge: 13.242991° E
+- [Standort auf OpenStreetMap](https://www.openstreetmap.org/?mlat=52.775543&mlon=13.242991#map=19/52.775543/13.242991)
+
+**Unterpegel Malz (UP)**
+
+- Geografische Breite: 52.797952° N
+- Geografische Länge: 13.292210° E
+- [Standort auf OpenStreetMap](https://www.openstreetmap.org/?mlat=52.797952&mlon=13.292210#map=19/52.797952/13.292210)
+
+Weitere Informationen finden sich unter
+[Datengrundlage](datengrundlage.qmd).
+
+## Analysen
+
+- **[Gesamtzeitverlauf](analyses/zeitverlauf.qmd)**  
+  Interaktive Darstellung der täglichen Pegelstände und des 
+  Abflusses über den gesamten Beobachtungszeitraum seit 1991.
+
+- **[Sommerwasserhaltung](analyses/sommer.qmd)**  
+  Vergleich der Pegelstände und des Abflusses während der 
+  Sommerwasserhaltung vom 1. Mai bis zum 31. Oktober 
+  zwischen den einzelnen Wasserhaltungsjahren.
+
+- **[Winterwasserhaltung](analyses/winter.qmd)**  
+  Vergleich der Pegelstände und des Abflusses während der 
+  Winterwasserhaltung vom 1. November bis zum 30. April 
+  zwischen den einzelnen Wasserhaltungsjahren.
+
+- **[Saisonübergang](analyses/saisonuebergang.qmd)**  
+  Vergleich der Pegelstände und des Abflusses vom 1. März 
+  bis zum 31. Juli mit besonderem Augenmerk auf den Übergang 
+  von der Winter- zur Sommerwasserhaltung. Die Darstellung 
+  dient als Grundlage für die Untersuchung alternativer 
+  Zeitpunkte der saisonalen Stauregulierung.
+
+![Alte Havel bei Malz (Oranienburg), 9. Januar 2008. Foto: Botaurus stellaris, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:960px-Alte-Havel-Malz-09-01-2008-289.jpg), gemeinfrei.](images/960px-Alte-Havel-Malz-09-01-2008-289.jpg){width=100% fig-align="center"}
+
+## Methodik und Reproduzierbarkeit
+
+Die Datenaufbereitung und statistischen Analysen erfolgen
+mit Python. Die Dokumentation und Visualisierung der
+Ergebnisse erfolgen mit Quarto.

@@ -1,0 +1,221 @@
+---
+title: "Gesamtzeitverlauf"
+jupyter: wasserhaltung
+---
+
+## Entwicklung der Pegelstände und des Abflusses
+
+Die interaktive Darstellung zeigt die täglichen Messwerte
+des Oberpegels Sachsenhausen, des Unterpegels Malz und
+des Abflusses Sachsenhausen über den gesamten verfügbaren
+Beobachtungszeitraum.
+
+Die horizontalen Referenzlinien kennzeichnen die maximalen
+Sommer- und Winterstauwerte, den historischen Normalstau
+bis 1928 sowie Q330.
+
+```{python}
+#| echo: false
+#| warning: false
+
+from pathlib import Path
+import pandas as pd
+import yaml
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+# Daten und Konfiguration einlesen
+
+ROOT = Path.cwd()
+
+df = pd.read_parquet(
+    ROOT / "data" / "processed" / "wasserhaltung_prepared.parquet"
+)
+
+with open(ROOT / "config.yml", encoding="utf-8") as f:
+    config = yaml.safe_load(f)
+
+ref = config["reference_values"]
+
+# Gemeinsame Grafik erstellen
+
+fig = make_subplots(
+    rows=2,
+    cols=1,
+    shared_xaxes=True,
+    vertical_spacing=0.04,
+    row_heights=[0.6, 0.4],
+    subplot_titles=[
+        "Pegelstände",
+        "Abfluss"
+    ]
+)
+
+# Oberpegel Sachsenhausen
+
+fig.add_trace(
+    go.Scatter(
+        x=df["date"],
+        y=df["op_sachsenhausen"],
+        name="OP Sachsenhausen",
+        mode="lines",
+        line=dict(color="#2166ac", width=1.2),
+        hovertemplate="%{y:.2f} m<extra>OP Sachsenhausen</extra>"
+    ),
+    row=1, col=1
+)
+
+# Unterpegel Malz
+
+fig.add_trace(
+    go.Scatter(
+        x=df["date"],
+        y=df["up_malz"],
+        name="UP Malz",
+        mode="lines",
+        connectgaps=False,
+        line=dict(color="#1b9e77", width=1.2),
+        hovertemplate="%{y:.2f} m<extra>UP Malz</extra>"
+    ),
+    row=1, col=1
+)
+
+# Maximaler Sommerstau
+
+fig.add_hline(
+    y=ref["stau_sommer_max"],
+    line_color="#e69f00",
+    line_dash="dash",
+    annotation_text="Sommerstau max.",
+    annotation_position="right",
+    row=1, col=1
+)
+
+# Maximaler Winterstau
+
+fig.add_hline(
+    y=ref["stau_winter_max"],
+    line_color="#7570b3",
+    line_dash="dash",
+    annotation_text="Winterstau max.",
+    annotation_position="right",
+    row=1, col=1
+)
+
+# Historischer Normalstau
+
+fig.add_hline(
+    y=ref["stau_normal_bis_1928"],
+    line_color="#808080",
+    line_dash="dot",
+    annotation_text="Normalstau bis 1928",
+    annotation_position="right",
+    row=1, col=1
+)
+
+# Abfluss Sachsenhausen
+
+fig.add_trace(
+    go.Scatter(
+        x=df["date"],
+        y=df["q_sachsenhausen"],
+        name="Q Sachsenhausen",
+        mode="lines",
+        line=dict(color="#2166ac", width=1.2),
+        hovertemplate="%{y:.2f} m³/s<extra>Q Sachsenhausen</extra>"
+    ),
+    row=2, col=1
+)
+
+# Q330
+
+fig.add_hline(
+    y=ref["q330"],
+    line_color="#d95f02",
+    line_dash="dash",
+    annotation_text="Q330",
+    annotation_position="right",    
+    row=2, col=1
+)
+
+# Achsenbeschriftungen
+
+fig.update_yaxes(
+    title_text="Pegelstand (m)",
+    row=1, col=1
+)
+
+fig.update_yaxes(
+    title_text="Abfluss (m³/s)",
+    row=2, col=1
+)
+
+fig.update_xaxes(
+    title_text="Datum",
+    row=2, col=1
+)
+
+# Interaktive Zeitraumauswahl
+
+fig.update_xaxes(
+    rangeselector=dict(
+        y=1.10,
+        buttons=[
+            dict(count=1, label="1 Jahr", step="year", stepmode="backward"),
+            dict(count=5, label="5 Jahre", step="year", stepmode="backward"),
+            dict(count=10, label="10 Jahre", step="year", stepmode="backward"),
+            dict(step="all", label="Gesamt")
+        ]
+    ),
+    row=1, col=1
+)
+
+fig.update_xaxes(
+    rangeslider=dict(visible=True, thickness=0.08),
+    row=2, col=1
+)
+
+# Layout
+
+fig.update_layout(
+    height=850,
+    template="plotly_white",
+    hovermode="x unified",
+    hoverlabel=dict(namelength=-1),
+legend=dict(
+    orientation="h",
+    yanchor="bottom",
+    y=1.19,
+    xanchor="left",
+    x=0
+),
+    margin=dict(l=70, r=130, t=150, b=40),
+    dragmode="zoom"
+)
+
+fig.update_xaxes(
+    hoverformat="%d.%m.%Y"
+)
+
+fig.update_xaxes(
+    showgrid=True,
+    tickmode="linear",
+    tick0="1991-11-01",
+    dtick="M12",
+    tickformat="%Y",
+    gridcolor="#d9d9d9",
+    gridwidth=0.7,
+    tickangle=-90
+)
+
+fig.show(renderer="notebook")
+```
+
+## Hinweise zur Darstellung
+
+Über die Schaltflächen oberhalb der Grafik können unterschiedliche
+Beobachtungszeiträume ausgewählt werden. Der Zeitregler unterhalb
+der Grafik ermöglicht eine individuelle Eingrenzung des Zeitraums.
+
+Fehlende Messwerte des Unterpegels Malz werden als Unterbrechungen
+der Messreihe dargestellt.

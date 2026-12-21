@@ -1,0 +1,41 @@
+# Fachliche Parameter der Wasserhaltung
+
+reference_values:
+  q330: 19.0
+  stau_sommer_max: 34.45
+  stau_winter_max: 34.75
+  stau_normal_bis_1928: 34.95
+
+seasons:
+  sommer:
+    start: "05-01"
+    end: "10-31"
+  winter:
+    start: "11-01"
+    end: "04-30"
+
+water_year:
+  start: "11-01"
+  end: "10-31"
+  label: end_year
+
+units:
+  discharge: "m³/s"
+  water_level: "m"
+
+
+locations:
+  op_sachsenhausen:
+    name: "Oberpegel Sachsenhausen"
+    lat: 52.776379
+    lon: 13.242903
+
+  q_sachsenhausen:
+    name: "Abflussquerschnitt Sachsenhausen"
+    lat: 52.775543
+    lon: 13.242991
+
+  up_malz:
+    name: "Unterpegel Malz"
+    lat: 52.797952
+    lon: 13.292210
